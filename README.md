@@ -10,7 +10,7 @@ Electrocardiogram (ECG) interpretation remains a challenging task in medicine. T
 
 Structured Knowledge Accumulation (SKA) offers a different approach. Instead of training a conventional machine learning model to classify cardiac pathologies, SKA learns the ECG data stream to reveal its probability structure in a multidimensional knowledge space.
 
-The existing SKA-ECG research framework represents the five successive transitions of the cardiac cycle:
+At the first order, the existing SKA-ECG research framework represents the five successive transitions of the cardiac cycle:
 
 **P → Q → R → S → T → P**
 
@@ -28,7 +28,7 @@ The objective is not to replace the cardiologist with an automated diagnostic sy
 
 ## 3. Existing research foundation
 
-The team will not start from scratch. The SKA learning framework and an existing library of interactive three-dimensional ECG representations already provide a research foundation.
+The team will not start from scratch. Ten existing SKA-ECG repositories provide a research foundation spanning heart rate variability, cardiac pathology, arrhythmia, successive orders of learning, athletes, aging, sudden cardiac death and ECG wave detection validation. The same SKA real-time learner is applied to these different ECG datasets and research problems.
 
 The current VR library is based on ECG recordings from the PhysioNet Autonomic Aging dataset and includes women across an age range of 18 to 92 years.
 
@@ -44,9 +44,23 @@ Here, $z$ is the norm of the learner's state vector, $\dot{z}$ its time derivati
 
 A further representation tags transitions into or out of missing waves. These representations can be explored on a desktop or with a VR headset.
 
-### Research resources
+### SKA ECG repositories
 
-- [SKA-ECG-Heart-Rate-Variability](https://github.com/quantiota/SKA-ECG-Heart-Rate-Variability)
+The same SKA real-time learner, applied to the ECG:
+
+- [SKA-ECG-Heart-Rate-Variability](https://github.com/quantiota/SKA-ECG-Heart-Rate-Variability) — 38 healthy women of the PhysioNet Autonomic Aging dataset, the first-order cube (z, ż, P), the entropic characteristic time τ_H and the BITalino stream.
+- [SKA-ECG-Pathology](https://github.com/quantiota/SKA-ECG-Pathology) — PhysioNet PTB, 28 healthy controls and 76 myocardial-infarction recordings: missing waves and infarction cubes.
+- [SKA-ECG-Second-Order](https://github.com/quantiota/SKA-ECG-Second-Order) — the learner reads its own first-order result, one step per cycle: the cycle that repeats, and P₂.
+- [SKA-ECG-Third-Order](https://github.com/quantiota/SKA-ECG-Third-Order) — the learner reads the second-order result, one step per cycle.
+- [SKA-ECG-Arrhythmia](https://github.com/quantiota/SKA-ECG-Arrhythmia) — PhysioNet MIT-BIH, 46 arrhythmic records, with the cardiologists' beat labels on the cubes.
+- [SKA-ECG-Arrhythmia-Second-Order](https://github.com/quantiota/SKA-ECG-Arrhythmia-Second-Order) — the second order on MIT-BIH: Δt₂ bands registered by the learner that follow the MIT-BIH annotations.
+- [SKA-ECG-Athletes](https://github.com/quantiota/SKA-ECG-Athletes) — Sport DB 2.0, the resting ECG of 23 healthy athletes (American football, running, cycling), 250 Hz.
+- [SKA-ECG-Fantasia](https://github.com/quantiota/SKA-ECG-Fantasia) — PhysioNet Fantasia, 39 healthy young and elderly subjects at supine rest, 250 Hz.
+- [SKA-ECG-SDDB](https://github.com/quantiota/SKA-ECG-SDDB) — PhysioNet Sudden Cardiac Death Holter, 250 Hz: the hours before and after a ventricular fibrillation, learned in successive 700-cycle loops (record 52, 60 loops).
+- [SKA-ECG-Detection-Validation](https://github.com/quantiota/SKA-ECG-Detection-Validation) — the P, Q, R, S, T detection of `complex-events/` checked against the waves marked by cardiologists in PhysioNet LUDB (200 records, lead II).
+
+### Interactive VR resources
+
 - [Interactive VR library](https://github.com/quantiota/SKA-ECG-Heart-Rate-Variability/tree/main/vr-library)
 - [Example probability cube — record 0060](https://quantiota.github.io/SKA-ECG-Heart-Rate-Variability/vr-library/ska_ecg_0060_scale25_vr.html)
 - [Example probability, temporal and entropy cubes side by side](https://quantiota.github.io/SKA-ECG-Heart-Rate-Variability/vr-library/ska_ecg_0060_scale25_triple_vr.html)
@@ -54,12 +68,12 @@ A further representation tags transitions into or out of missing waves. These re
 
 ## 4. What I provide
 
-- The SKA learning engine accessible through an API.
+- The SKA learning engine, with optional access through an API.
 - The scientific and mathematical foundations of the ECG learning process.
-- The existing SKA-ECG research framework and VR libraries.
+- The existing SKA-ECG research framework, its ten research repositories and the VR library.
 - Scientific guidance throughout the research project.
 
-API documentation, access instructions and example requests will be made available to the research team at the beginning of the project.
+Use of the API is optional. The team may also build on the existing SKA-ECG implementations and experimental results. API documentation, access instructions and example requests will be made available if needed.
 
 The students will therefore concentrate on biomedical research and clinical applications rather than developing the underlying machine learning engine.
 
@@ -70,7 +84,7 @@ Five students will work on complementary research areas, supported by a collabor
 | Student | Research area |
 |---|---|
 | 1 | Biomedical signal processing and ECG wave extraction |
-| 2 | ECG learning using the SKA API and probability band analysis |
+| 2 | SKA learning and probability band analysis |
 | 3 | Cardiac pathology and structural signatures |
 | 4 | Interactive virtual reality and medical visualization |
 | 5 | AI assistant for cardiologist interaction and interpretation |
@@ -83,7 +97,7 @@ Five students will work on complementary research areas, supported by a collabor
 
 ### Student 2 — SKA learning and probability band analysis
 
-- Use the SKA learning API to process ECG data streams.
+- Process ECG data streams using the SKA learning engine, with or without the API.
 - Investigate the number, organization, stability and occupancy of the probability bands.
 - Analyze the trajectories across the bands and their temporal and entropy representations.
 - Study the reproducibility of the learned structure across recordings and the influence of learning parameters.
@@ -123,7 +137,7 @@ An initial six-month master's team project is proposed. The five research areas 
 
 | Month | Main research milestone |
 |---|---|
-| 1 | Understanding SKA, accessing the API, preparing ECG data and reproducing existing results |
+| 1 | Understanding SKA, preparing ECG data and reproducing existing results |
 | 2 | Probability band and trajectory analysis; selection of cardiac conditions; initial VR and assistant development |
 | 3 | Experimental investigation of cardiac pathologies and structural signatures |
 | 4 | Integration of the learning results, VR environment and AI assistant |
@@ -148,7 +162,7 @@ The proposed repository organization reflects the five complementary research mi
 ```text
 SKA-ECG-Interpretability/
 ├── README.md
-├── docs/                    # Scientific foundations and API documentation
+├── docs/                    # Scientific foundations and technical documentation
 ├── 01-ecg-processing/       # ECG wave extraction and data preparation
 ├── 02-ska-learning/         # Probability bands and trajectory analysis
 ├── 03-cardiac-pathology/     # Investigation of structural signatures
