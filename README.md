@@ -30,9 +30,9 @@ The objective is not to replace the cardiologist with an automated diagnostic sy
 
 The team will not start from scratch. Ten existing SKA-ECG repositories provide a research foundation spanning heart rate variability, cardiac pathology, arrhythmia, successive orders of learning, athletes, aging, sudden cardiac death and ECG wave detection validation. The same SKA real-time learner is applied to these different ECG datasets and research problems.
 
-The current VR library is based on ECG recordings from the PhysioNet Autonomic Aging dataset and includes women across an age range of 18 to 92 years.
+The existing VR libraries contain numerous interactive ECG cubes from both healthy subjects and patients with documented cardiac pathologies. They cover healthy aging, athletes, myocardial infarction, arrhythmias and recordings associated with sudden cardiac death. The Heart Rate Variability library alone includes 38 healthy women aged 18 to 92 years from the PhysioNet Autonomic Aging dataset.
 
-Three complementary representations are available:
+Depending on the dataset, complementary representations are available:
 
 | Coordinates | Representation |
 |---|---|
@@ -61,7 +61,21 @@ The same SKA real-time learner, applied to the ECG:
 
 ### Interactive VR resources
 
-- [Interactive VR library](https://github.com/quantiota/SKA-ECG-Heart-Rate-Variability/tree/main/vr-library)
+The team already has access to numerous interactive VR cubes for comparing healthy and pathological cardiac activity.
+
+| VR library | ECG recordings |
+|---|---|
+| [Heart Rate Variability](https://github.com/quantiota/SKA-ECG-Heart-Rate-Variability/tree/main/vr-library) | 38 healthy women, ages 18–92 |
+| [Pathology](https://github.com/quantiota/SKA-ECG-Pathology/tree/main/vr) | 28 healthy controls and 76 myocardial-infarction recordings |
+| [Arrhythmia](https://github.com/quantiota/SKA-ECG-Arrhythmia/tree/main/vr) | 46 MIT-BIH arrhythmic records with cardiologists’ beat annotations |
+| [Athletes](https://github.com/quantiota/SKA-ECG-Athletes/tree/main/vr-library) | 23 healthy athletes |
+| [Fantasia](https://github.com/quantiota/SKA-ECG-Fantasia/tree/main/vr-library) | 39 healthy young and elderly subjects |
+| [Sudden Cardiac Death](https://github.com/quantiota/SKA-ECG-SDDB/tree/main/vr-library) | Successive learning windows from Holter recordings associated with sudden cardiac death |
+
+These existing VR resources provide a starting point for comparative investigation of the learned geometric structures in healthy and pathological ECG recordings, without having to generate all the cubes from scratch.
+
+### Example VR cubes and dataset
+
 - [Example probability cube — record 0060](https://quantiota.github.io/SKA-ECG-Heart-Rate-Variability/vr-library/ska_ecg_0060_scale25_vr.html)
 - [Example probability, temporal and entropy cubes side by side](https://quantiota.github.io/SKA-ECG-Heart-Rate-Variability/vr-library/ska_ecg_0060_scale25_triple_vr.html)
 - [PhysioNet Autonomic Aging dataset](https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0/)
@@ -70,7 +84,7 @@ The same SKA real-time learner, applied to the ECG:
 
 - The SKA learning engine, with optional access through an API.
 - The scientific and mathematical foundations of the ECG learning process.
-- The existing SKA-ECG research framework, its ten research repositories and the VR library.
+- The existing SKA-ECG research framework, its ten research repositories and the existing VR libraries for healthy and pathological cardiac activity.
 - Scientific guidance throughout the research project.
 
 Use of the API is optional. The team may also build on the existing SKA-ECG implementations and experimental results. API documentation, access instructions and example requests will be made available if needed.
@@ -111,7 +125,7 @@ Five students will work on complementary research areas, supported by a collabor
 
 ### Student 4 — Interactive virtual reality and medical visualization
 
-- Extend the existing VR library into an interactive research environment.
+- Build on the existing VR libraries for healthy and pathological cardiac activity to develop an integrated interactive research environment.
 - Enable navigation, selection and comparison of probability bands and trajectories.
 - Integrate the probability, temporal and entropy representations with the corresponding conventional ECG waveform.
 - Design the interface in collaboration with the cardiologist.
