@@ -56,7 +56,7 @@ A further representation tags transitions into or out of missing waves. These re
 
 - The SKA learning engine accessible through an API.
 - The scientific and mathematical foundations of the ECG learning process.
-- The existing SKA-ECG research framework and VR library.
+- The existing SKA-ECG research framework and VR libraries.
 - Scientific guidance throughout the research project.
 
 API documentation, access instructions and example requests will be made available to the research team at the beginning of the project.
